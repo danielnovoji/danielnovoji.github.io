@@ -127,7 +127,7 @@ export const more: SmallProject[] = [
     name: 'RAM File System',
     language: 'C++',
     description:
-      'A thread-safe in-memory filesystem: hierarchical directories, file handles for read, write and append, seek with per-handle offsets, permissions, metadata and capacity accounting. Public methods take the lock and call an unlocked core, so composed operations share one lock without recursive deadlock.',
+      'A thread-safe in-memory filesystem: hierarchical directories, file handles for read, write and append, seek with per-handle offsets, permissions, metadata and capacity accounting. Public methods take the lock and call an unlocked core, so composed operations share one lock without recursive deadlock. Tested under AddressSanitizer, UBSan and ThreadSanitizer in CI.',
     links: [gh('ram_file_system')],
   },
   {
