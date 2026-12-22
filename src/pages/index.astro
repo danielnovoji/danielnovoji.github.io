@@ -1,0 +1,421 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { profile } from '../data/profile';
+import { featured, more } from '../data/projects';
+
+const nav = [
+  { label: 'About', href: '#about' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contact', href: '#contact' },
+];
+
+// Structured data so search engines can tie the page to his profiles.
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.title,
+  url: Astro.site?.href,
+  sameAs: [profile.github.href, profile.linkedin.href],
+};
+
+const year = new Date().getFullYear();
+---
+
+<Base>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
+
+  <header class="site-header wrap">
+    <a class="brand" href="#top">{profile.name}</a>
+    <nav aria-label="Sections">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="name">
+      <div class="hero-text">
+        <h1 id="name">{profile.name}</h1>
+        <p class="role">{profile.title} · {profile.location}</p>
+        <p class="tagline">{profile.tagline}</p>
+        <ul class="buttons">
+          <li>
+            <a class="button primary" href={`mailto:${profile.email}`}><Icon name="mail" /> Email</a>
+          </li>
+          <li>
+            <a class="button" href={profile.linkedin.href}><Icon name="linkedin" /> LinkedIn</a>
+          </li>
+          <li>
+            <a class="button" href={profile.github.href}><Icon name="github" /> GitHub</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="stack prose">
+        {profile.about.map((para) => <p>{para}</p>)}
+      </div>
+    </section>
+
+    <section class="section wrap" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </section>
+
+    <section class="section wrap" id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ol class="timeline">
+        {
+          profile.experience.map((role) => (
+            <li>
+              <h3>{role.title}</h3>
+              <p class="meta">
+                {role.org} · {role.period}
+              </p>
+              <ul class="points">
+                {role.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+              {role.more && (
+                <p class="more">
+                  <a href={role.more.href}>See the {role.more.label}</a>
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="section wrap" id="more-projects" aria-labelledby="more-title">
+      <h2 id="more-title">More projects</h2>
+      <ul class="cards">
+        {
+          more.map((p) => (
+            <li class="card">
+              <h3>{p.name}</h3>
+              <p class="meta">{p.language}</p>
+              <p>{p.description}</p>
+              {p.links.map((l) => (
+                <p class="more">
+                  <a href={l.href}>
+                    {l.label}
+                    <span class="visually-hidden">: {p.name}</span>
+                  </a>
+                </p>
+              ))}
+              {p.linkNote && <p class="more muted">{p.linkNote}</p>}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section wrap" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <dl class="skills">
+        {
+          profile.skills.map((group) => (
+            <div>
+              <dt>{group.name}</dt>
+              <dd>
+                <ul class="tags">
+                  {group.items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="section wrap" id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education &amp; service</h2>
+      <ul class="entries">
+        {
+          [...profile.education, ...profile.service].map((e) => (
+            <li>
+              <h3>{e.title}</h3>
+              <p class="meta">
+                {e.org} · {e.period}
+              </p>
+              {e.detail && <p>{e.detail}</p>}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section wrap" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>Email me, or message me on LinkedIn.</p>
+      <ul class="contact">
+        <li>
+          <Icon name="mail" />
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </li>
+        <li>
+          <Icon name="linkedin" />
+          <a href={profile.linkedin.href}>{profile.linkedin.label}</a>
+        </li>
+        <li>
+          <Icon name="github" />
+          <a href={profile.github.href}>{profile.github.label}</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p class="muted">
+      {`© ${year} ${profile.name}`} · <a href="https://github.com/danielnovoji/danielnovoji.github.io">Source code</a>
+    </p>
+  </footer>
+</Base>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.25rem;
+  }
+
+  .brand {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-header ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.95rem;
+  }
+
+  .site-header nav a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .site-header nav a:hover {
+    color: var(--accent);
+  }
+
+  /* On phones the nav gets its own full-width row, so all five links fit on one line. */
+  @media (max-width: 30rem) {
+    .site-header nav {
+      width: 100%;
+    }
+
+    .site-header ul {
+      justify-content: space-between;
+      gap: 0.25rem 0.75rem;
+      font-size: 0.92rem;
+    }
+  }
+
+  .hero {
+    padding-block: clamp(2.5rem, 9vw, 5.5rem) clamp(2.5rem, 7vw, 4rem);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 7vw, 3.25rem);
+    letter-spacing: -0.02em;
+  }
+
+  .role {
+    margin-top: 0.5rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .tagline {
+    margin-top: 1rem;
+    max-width: 36rem;
+    font-size: 1.15rem;
+  }
+
+  .hero .buttons {
+    margin-top: 1.75rem;
+  }
+
+  .prose {
+    max-width: 42rem;
+  }
+
+  .meta {
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .more {
+    margin-top: 0.75rem;
+    font-weight: 600;
+  }
+
+  /* Experience */
+  .timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .timeline > li {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--border);
+  }
+
+  .timeline > li + li {
+    margin-top: 2rem;
+  }
+
+  .timeline h3,
+  .entries h3,
+  .card h3 {
+    font-size: 1.15rem;
+  }
+
+  .points {
+    margin: 0.6rem 0 0;
+    padding-left: 1.2rem;
+  }
+
+  .points li + li {
+    margin-top: 0.4rem;
+  }
+
+  .points li::marker {
+    color: var(--accent);
+  }
+
+  /* More projects */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .card .meta {
+    margin-bottom: 0.75rem;
+  }
+
+  .card .more {
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  /* Skills */
+  .skills {
+    margin: 0;
+  }
+
+  .skills > div {
+    display: grid;
+    gap: 0.4rem 1.5rem;
+  }
+
+  .skills > div + div {
+    margin-top: 1.1rem;
+  }
+
+  .skills dt {
+    font-weight: 700;
+  }
+
+  .skills dd {
+    margin: 0;
+  }
+
+  @media (min-width: 40rem) {
+    .skills > div {
+      grid-template-columns: 7rem 1fr;
+      align-items: start;
+    }
+
+    .skills dt {
+      padding-top: 0.1rem;
+    }
+  }
+
+  /* Education & service */
+  .entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .entries > li + li {
+    margin-top: 1.5rem;
+  }
+
+  .entries p:not(.meta) {
+    margin-top: 0.4rem;
+    max-width: 42rem;
+  }
+
+  /* Contact */
+  .contact {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-block: 0.35rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .contact :global(svg) {
+    flex: none;
+  }
+
+  .site-footer {
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+</style>

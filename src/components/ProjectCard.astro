@@ -1,0 +1,256 @@
+---
+import type { FeaturedProject } from '../data/projects';
+import Icon from './Icon.astro';
+
+interface Props {
+  project: FeaturedProject;
+}
+
+const { project: p } = Astro.props;
+---
+
+<article class="project" id={p.id} aria-labelledby={`${p.id}-title`}>
+  <header class="project-head">
+    <h3 id={`${p.id}-title`}>{p.name}</h3>
+    <p class="muted">{p.tagline}</p>
+  </header>
+
+  <dl class="facts">
+    <div>
+      <dt>Problem</dt>
+      <dd>{p.problem}</dd>
+    </div>
+    <div>
+      <dt>What I built</dt>
+      <dd>{p.built}</dd>
+    </div>
+  </dl>
+
+  {
+    p.flow && (
+      <ol class="flow" aria-label={`${p.name}, step by step`}>
+        {p.flow.map((step) => (
+          <li>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  <dl class="facts">
+    <div>
+      <dt>How it works</dt>
+      <dd>
+        <ul class="how">
+          {p.how.map((point) => <li>{point}</li>)}
+        </ul>
+      </dd>
+    </div>
+    {
+      p.notes && (
+        <div>
+          <dt>Testing</dt>
+          <dd>{p.notes}</dd>
+        </div>
+      )
+    }
+    <div>
+      <dt>Stack</dt>
+      <dd>
+        <ul class="tags">
+          {p.stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </dd>
+    </div>
+  </dl>
+
+  {
+    p.example && (
+      <figure class="example">
+        <div class="tg">
+          <p class="tg-title">{p.example.title}</p>
+          {p.example.lines.map((line) => (
+            <p>{line}</p>
+          ))}
+          <p class="tg-link">Apply link</p>
+          {p.example.footnote && <p class="tg-foot">{p.example.footnote}</p>}
+          <div class="tg-actions" aria-hidden="true">
+            {p.example.actions.map((a) => (
+              <span>{a}</span>
+            ))}
+          </div>
+        </div>
+        <figcaption>{p.example.caption}</figcaption>
+      </figure>
+    )
+  }
+
+  <footer class="project-links">
+    {
+      p.links.map((l) => (
+        <a class="button" href={l.href}>
+          <Icon name="github" />
+          {l.label}
+          <span class="visually-hidden">: {p.name}</span>
+        </a>
+      ))
+    }
+    {p.linkNote && <p class="muted note">{p.linkNote}</p>}
+  </footer>
+</article>
+
+<style>
+  .project {
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    scroll-margin-top: 1rem;
+  }
+
+  .project + :global(.project) {
+    margin-top: 1.5rem;
+  }
+
+  .project-head h3 {
+    font-size: 1.35rem;
+  }
+
+  .project-head p {
+    margin-top: 0.25rem;
+  }
+
+  .facts {
+    margin: 1.25rem 0 0;
+  }
+
+  .facts > div + div {
+    margin-top: 1rem;
+  }
+
+  dt {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  dd {
+    margin: 0.25rem 0 0;
+  }
+
+  .how {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  .how li + li {
+    margin-top: 0.5rem;
+  }
+
+  .how li::marker {
+    color: var(--accent);
+  }
+
+  /* Pipeline: a wrapping row of pills joined by arrows. */
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .flow li {
+    display: flex;
+    align-items: center;
+  }
+
+  .flow li + li::before {
+    content: '→';
+    padding-inline: 0.4rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .flow span {
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    white-space: nowrap;
+  }
+
+  .example {
+    margin: 1.5rem 0 0;
+    max-width: 24rem;
+  }
+
+  .tg {
+    padding: 0.9rem 1rem 0.75rem;
+    border-radius: 14px 14px 14px 4px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .tg p + p {
+    margin-top: 0.3rem;
+  }
+
+  .tg-title {
+    font-weight: 700;
+  }
+
+  .tg-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .tg-foot {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .tg-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  .tg-actions span {
+    padding: 0.4rem;
+    border-radius: 8px;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    text-align: center;
+    font-weight: 600;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .note {
+    font-size: 0.92rem;
+  }
+</style>

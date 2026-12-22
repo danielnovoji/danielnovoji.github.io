@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+---
+
+<Base title={`Page not found · ${profile.name}`} noindex>
+  <main id="main" class="wrap notfound">
+    <h1>Page not found</h1>
+    <p>There's nothing at this address.</p>
+    <p><a class="button primary" href="/">Go to {profile.name}’s home page</a></p>
+  </main>
+</Base>
+
+<style>
+  .notfound {
+    padding-block: clamp(4rem, 15vh, 8rem);
+  }
+
+  .notfound h1 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+  }
+
+  .notfound p {
+    margin-top: 1rem;
+  }
+
+  .notfound p + p {
+    margin-top: 2rem;
+  }
+</style>
