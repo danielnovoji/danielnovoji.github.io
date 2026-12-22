@@ -14,7 +14,7 @@ Everything the page says lives in two typed files. The components hold no text.
 
 ## Running it
 
-Needs Node 26 (see `.nvmrc`).
+Needs Node 26 (see `.nvmrc`). With nvm, `nvm install && nvm use` in this folder picks it up.
 
 ```bash
 npm ci
