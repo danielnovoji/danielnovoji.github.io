@@ -50,7 +50,7 @@ export const featured: FeaturedProject[] = [
     problem:
       'A custom carpentry workshop needed a website, and one place where staff and clients share the details of each project.',
     built:
-      'A public website in Hebrew (RTL), English and Russian, and a CRM with a client portal for project sheets, pricing, payments and files.',
+      'A public website in Hebrew (RTL), English and Russian, and a CRM with a client portal for project sheets, pricing, payments and files. The CRM has real users, mostly staff for now, in testing before the official release.',
     how: [
       'Role-based access for staff, clients and architects, checked on the server for every request. Hardened JWT sessions, origin (CSRF) and bot checks, rate limiting, a strict CSP and short-lived signed file links.',
       'Every push runs secret scanning (gitleaks), SAST (Semgrep), dependency audits and a passive DAST baseline scan (OWASP ZAP). The ZAP scan found a form that could put visitors’ personal details in URLs, and I fixed it.',
